@@ -241,7 +241,7 @@ footer .legal { margin-top: 28px; font-size: 0.85rem; color: #a9c7bb; max-width:
               <td>KDE Plasma with the usual apps and Discover</td><td>Plasma with Konsole and Dolphin only</td></tr>
             <tr><th scope="row">Kernel</th>
               <td>OGC, plus linux-tkg</td><td>OGC, plus linux-tkg</td>
-              <td>linux-tkg (x86-64-v3 or v2, chosen for your CPU), plus OGC</td><td>Same as Desktop</td></tr>
+              <td>linux-tkg plus OGC, both in the x86-64-v3 or v2 build that fits your CPU</td><td>Same as Desktop</td></tr>
             <tr><th scope="row">Hardware</th>
               <td>Fan control, display and audio tuning, gyro</td><td>InputPlumber controller support, TDP control</td>
               <td>LACT for AMD GPU tuning</td><td>Nothing extra</td></tr>
@@ -267,7 +267,7 @@ footer .legal { margin-top: 28px; font-size: 0.85rem; color: #a9c7bb; max-width:
         </div>
         <div>
           <h3>Kernels built for games</h3>
-          <p>OGC, from the Open Gaming Collective, carries handheld fixes. linux-tkg brings the BORE scheduler and a 1000 Hz timer, built for x86-64-v2 and v3. The boot menu keeps the kernel you used last on top.</p>
+          <p>OGC, from the Open Gaming Collective, carries handheld fixes. linux-tkg brings the BORE scheduler and a 1000 Hz timer. Both come in x86-64-v2 and v3 builds; handhelds use v3, and desktops get the one their CPU supports. The boot menu keeps the kernel you used last on top.</p>
         </div>
         <div>
           <h3>openSUSE Tumbleweed underneath</h3>
@@ -286,7 +286,7 @@ footer .legal { margin-top: 28px; font-size: 0.85rem; color: #a9c7bb; max-width:
           <li><div><h3>Write it to a USB drive</h3><p>Use Ventoy, Fedora Media Writer, Impression, balenaEtcher or <code>dd</code>.</p></div></li>
           <li><div><h3>Boot from the USB drive</h3><p>On the Steam Deck, hold Volume Down and press Power, then choose the USB drive.</p></div></li>
           <li><div><h3>Pick your edition and disk</h3><p>Connect to the internet first, with Wi-Fi or cable: the installer downloads the system while it installs. It erases the disk you choose. Create your user and wait for it to finish.</p></div></li>
-          <li><div><h3>Restart</h3><p>Handhelds go straight into Steam. Desktops install the linux-tkg build for your CPU on first boot and use it from the next restart.</p></div></li>
+          <li><div><h3>Restart</h3><p>Handhelds go straight into Steam. Desktops install the kernel builds for your CPU on first boot and use it from the next restart.</p></div></li>
         </ol>
       </div>
       <div>
