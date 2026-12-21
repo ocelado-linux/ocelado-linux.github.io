@@ -1,0 +1,19 @@
+{
+  "releases": [
+    {
+      "version": "0.4",
+      "title": "Novedades en Ocelado 0.4",
+      "url": "https://ocelado-linux.github.io/news/",
+      "items": [
+        { "title": "Kernel oficial de openSUSE", "text": "Todas las ediciones usan kernel-default, firmado por openSUSE: arranca con Secure Boot activado. Los kernels OGC y linux-tkg se retiran solos al actualizar." },
+        { "title": "Easy Anti-Cheat para Linux", "text": "Fortnite y otros juegos con EAC v2: «sudo ocelado-eac install» lo prepara todo y «ocelado-eac status» te dice qué falta. Hay una entrada de arranque anti-cheat." },
+        { "title": "Actualizaciones más seguras", "text": "Usa «sudo ocelado-update» en lugar de transactional-update: con Easy Anti-Cheat instalado ya no se pierde la actualización." },
+        { "title": "Adiós al «sin conexión» al arrancar", "text": "El Modo Juego espera a la red antes de abrir Steam." },
+        { "title": "Mando estable tras suspender", "text": "Se bloquea el driver xpad-noone, que podía dejar sin botones ni sticks al despertar. Ahora se usa el xpad del kernel." },
+        { "title": "Luces de la AOKZOE A1X", "text": "Los aros de los sticks vuelven a responder, también desde plugins de Decky como HueSync." },
+        { "title": "Esta app, Ocelado Hello", "text": "Decky, Easy Anti-Cheat y las novedades de cada versión en un solo sitio." },
+        { "title": "OpenBattlenet, opcional", "text": "Lanzador abierto para juegos de Battle.net: «sudo ocelado-update pkg install openbnet»." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News – Ocelado Linux</title>
+<meta name="description" content="What changed in Ocelado Linux 0.4: openSUSE's kernel in every edition, Easy Anti-Cheat for Linux, safer updates and handheld fixes.">
+<meta property="og:title" content="Ocelado Linux 0.4: what's new">
+<meta property="og:description" content="openSUSE's kernel in every edition, Easy Anti-Cheat for Linux, safer updates and handheld fixes.">
+<meta property="og:image" content="https://ocelado-linux.github.io/assets/ocelado-logo.png">
+<link rel="icon" href="../assets/ocelado-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="../"><img src="../assets/ocelado-logo.svg" alt="">Ocelado Linux</a>
+  <nav aria-label="Sections">
+    <a href="../#editions">Editions</a>
+    <a href="../#inside">What's inside</a>
+    <a href="../#install">Install</a>
+    <a href="./" aria-current="page">News</a>
+    <a href="https://github.com/ocelado-linux">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <article id="0.4">
+    <div class="wrap post-head">
+      <time datetime="2026-12-21">21 December 2026</time>
+      <h1>What's new in 0.4</h1>
+      <p class="intro">Seven weeks after 0.3, Ocelado drops its own kernels for openSUSE's, learns to run games that use Easy Anti-Cheat for Linux, and fixes several things on handhelds. Already installed? Run <code>sudo ocelado-update</code> and restart.</p>
+    </div>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Kernel and anti-cheat</h2>
+        <div class="changes">
+          <div>
+            <h3>openSUSE's kernel in every edition</h3>
+            <p>The OGC and linux-tkg kernels are gone. The Steam Deck, handheld and desktop editions all run <code>kernel-default</code> from openSUSE, signed by openSUSE, so they boot with Secure Boot on. Updating from 0.3 removes the old kernels on its own, and the kernel choice in the boot menu goes with them.</p>
+          </div>
+          <div>
+            <h3>Easy Anti-Cheat for Linux</h3>
+            <p>Fortnite and other games with Easy Anti-Cheat Linux v2 need Secure Boot, a TPM, the IOMMU and a locked-down kernel. <code>sudo ocelado-eac install</code> sets up the anti-cheat boot entry, removes boot keys the anti-cheat does not accept and installs Epic's service. <code>ocelado-eac status</code> lists what is ready and what is not, and <code>sudo ocelado-eac boot</code> restarts once into the anti-cheat entry.</p>
+          </div>
+          <div>
+            <h3>Steam Deck</h3>
+            <p>Epic does not support the Steam Deck yet, because its firmware lacks the Secure Boot features the anti-cheat relies on, so <code>ocelado-eac install</code> stops there. If you have modified your Deck's firmware to turn Secure Boot on, <code>ocelado-eac install --force</code> carries on, and <code>ocelado-eac status</code> tells you whether it is enough.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Updates and Game Mode</h2>
+        <div class="changes">
+          <div>
+            <h3>Updates that keep their snapshot</h3>
+            <p>With Easy Anti-Cheat installed, updates could throw away the new snapshot they had just made. The new <code>ocelado-update</code> command, and the updater behind Steam's settings, now step around it. Use <code>sudo ocelado-update</code> wherever you used <code>transactional-update</code>.</p>
+          </div>
+          <div>
+            <h3>No more “no internet” at start-up</h3>
+            <p>Game Mode used to start before the network was up, so Steam said it was offline until you went to the desktop and back. It now waits up to 15 seconds for the connection first.</p>
+          </div>
+          <div>
+            <h3>Updates never restart on their own</h3>
+            <p>Desktops let you know when an update is ready and wait for you to restart.</p>
+          </div>
+          <div>
+            <h3>Certificates where Steam games look</h3>
+            <p>The system's CA certificates are also available at the paths SteamOS and Debian use, for games and tools that look for them there.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Handhelds</h2>
+        <div class="changes">
+          <div>
+            <h3>Controller no longer dies after sleep</h3>
+            <p>On some handhelds, including the AOKZOE A1X, the buttons and sticks could stop working after waking from sleep. The cause was <code>xpad-noone</code>, an extra controller driver that the system installed on its own. Ocelado now blocks it and uses the kernel's own <code>xpad</code> driver. Updating removes it.</p>
+          </div>
+          <div>
+            <h3>AOKZOE A1X stick lights</h3>
+            <p>The kernel's driver sent the light commands to the wrong chip on the A1X, so the rings around the sticks ignored every setting. Ocelado now points it at the right one at start-up.</p>
+          </div>
+          <div>
+            <h3>Light plugins for Decky</h3>
+            <p>The library that Decky plugins like HueSync use to talk to controllers now comes with the Game Mode editions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>New apps</h2>
+        <div class="changes">
+          <div>
+            <h3>Ocelado Hello</h3>
+            <p>A welcome app for the desktop: Decky Loader and its plugins, Easy Anti-Cheat, what each update brings and more, in one place. It comes with the Desktop, Steam Deck and handheld editions and only opens on the desktop, never in Game Mode.</p>
+          </div>
+          <div>
+            <h3>OpenBattlenet, optional</h3>
+            <p>An open-source launcher that installs and runs Battle.net games through Proton, by GloriousEggroll. It is not installed by default: add it with <code>sudo ocelado-update pkg install openbnet</code>. It is a young project, so expect rough edges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <a class="brand" href="../"><img src="../assets/ocelado-logo.svg" alt="">Ocelado Linux</a>
+      <ul>
+        <li><a href="https://github.com/ocelado-linux">Source code on GitHub</a></li>
+        <li><a href="https://build.opensuse.org/project/show/home:Luthenis:ogc-handheld">Packages on the Open Build Service</a></li>
+        <li><a href="https://github.com/ocelado-linux/ocelado-packages/issues">Report a problem</a></li>
+      </ul>
+    </div>
+    <p class="legal">Ocelado Linux is a community project built on openSUSE Tumbleweed. It is not affiliated with or endorsed by openSUSE, SUSE, Valve, Epic Games or Blizzard Entertainment. Steam and Steam Deck are trademarks of Valve Corporation.</p>
+  </div>
+</footer>
+
+</body>
+</html>
